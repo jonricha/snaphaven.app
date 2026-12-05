@@ -304,12 +304,24 @@
                             ℹ️ <strong>Safari Note:</strong> If Safari automatically decompresses downloads, your file will end with <code>.tar</code> instead of <code>.tar.gz</code>. Both extract identically: double-click the archive in Finder to extract <strong>SnapHaven Server.app</strong>.
                         </div>
 
-                        <div style="font-weight: 600; margin-bottom: 8px;">Option A: Graphical Launch (Finder)</div>
+                        <div style="font-weight: 600; margin-bottom: 8px;">Option A: Homebrew (Recommended)</div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 12px;">
+                            Install as an auto-starting background daemon via <code>brew services</code>, or as a menu bar app in <code>/Applications</code>:
+                        </p>
+                        <div class="code-block" id="code-mac-brew" style="margin-bottom: 20px;">
+<button class="copy-btn" onclick="copyCode('code-mac-brew')">Copy</button># Background service (headless, auto-starts on login)
+brew install jonricha/tap/snaphaven-server
+brew services start snaphaven-server
+
+# Or install the menu bar app into /Applications
+brew install --cask jonricha/tap/snaphaven-server</div>
+
+                        <div style="font-weight: 600; margin-bottom: 8px;">Option B: Graphical Launch (Finder)</div>
                         <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
                             Double-click <code>SnapHavenServer-macOS.tar.gz</code> (or <code>.tar</code>) to extract <strong>SnapHaven Server.app</strong>, then double-click the app to open. If macOS Gatekeeper prevents opening, right-click the app and choose <strong>Open</strong>, or run <code>xattr -cr "SnapHaven Server.app"</code> in Terminal.
                         </p>
 
-                        <div style="font-weight: 600; margin-bottom: 8px;">Option B: Terminal Setup</div>
+                        <div style="font-weight: 600; margin-bottom: 8px;">Option C: Manual Terminal Setup</div>
                         <div class="code-block" id="code-mac">
 <button class="copy-btn" onclick="copyCode('code-mac')">Copy</button># Extract the archive (.tar.gz or .tar)
 tar -xzf SnapHavenServer-macOS.tar.gz 2>/dev/null || tar -xf SnapHavenServer-macOS.tar
@@ -317,8 +329,10 @@ tar -xzf SnapHavenServer-macOS.tar.gz 2>/dev/null || tar -xf SnapHavenServer-mac
 # Clear macOS quarantine flag if needed
 xattr -cr "SnapHaven Server.app"
 
-# Launch the app bundle binary directly
-./SnapHaven\ Server.app/Contents/MacOS/snaphaven</div>
+# Move to Applications and launch in the background (menu bar)
+rm -rf "/Applications/SnapHaven Server.app"
+mv "SnapHaven Server.app" /Applications/
+open "/Applications/SnapHaven Server.app"</div>
 
                         <div style="margin-top: 24px; background: rgba(56, 189, 248, 0.06); border: 1px solid var(--border-highlight); border-radius: var(--radius-md); padding: 18px;">
                             <div style="font-weight: 600; color: #38bdf8; margin-bottom: 8px;">🛡️ macOS Firewall &amp; Network Troubleshooting</div>
